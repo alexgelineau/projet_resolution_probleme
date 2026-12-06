@@ -7,11 +7,10 @@ Created on Fri Dec  4 17:51:14 2026
 """
 
 from pycsp3 import *
-
-
+from bronkerboch import *
 clear()
 
-filename="pores_1.mtx.rnd"
+filename="lund_b.mtx.rnd"
 with open("data/"+filename, "r") as f:
     lignes = f.readlines()
 
@@ -31,11 +30,23 @@ for ligne in lignes[2:]:
     u,v= map(int, ligne.strip().split())
     arretes.append((u-1,v-1))
 
-print("nbarrete reel = ", len(arretes))
 
 
 
 
+       
+         
+    
+points={}
+for i in range(nbpoints):
+    points[i]=[]
+for i,j in arretes:
+    points[i].append(j)
+    points[j].append(i)
+
+print("liste des substitutions : ")
+lsubst = liste_substitutions(points)
+print(lsubst)
 
 retur = VarArray(size=nbpoints,dom=range(nbpoints))
 
@@ -46,8 +57,28 @@ satisfy(
 
 satisfy(
         retur[0]==0,#cassage symmétrie par rotation des nombres 
-        retur[1]<=(nbpoints//2)#cassage symétrie par axe des nombres (pour tout x appartient à retur x <=n+1-x)
 )
+if(len(lsubst)>0):
+    if (lsubst[0][0]==0):
+        satisfy(
+            retur[lsubst[0][1]]<=(nbpoints//2)#cassage symétrie par axe des nombres (pour tout x appartient à retur x <=n+1-x)
+        )
+    else:
+        satisfy(
+            retur[1]<=(nbpoints//2)#cassage symétrie par axe des nombres (pour tout x appartient à retur x <=n+1-x)
+        )
+    for subst in lsubst:
+        for i in range(len(subst)-1):
+            satisfy(
+                retur[subst[i]]<retur[subst[i+1]]
+            )
+else:
+    satisfy(
+        retur[1]<=(nbpoints//2)#cassage symétrie par axe des nombres (pour tout x appartient à retur x <=n+1-x)
+    )
+
+
+
 minimize(
     Maximum(min(abs(retur[i]-retur[j]),nbpoints-abs(retur[i]-retur[j]))for i,j in arretes)
 )
@@ -63,3 +94,5 @@ if  sat is OPTIMUM:
     print("Étiquetage optimal f :", [value(x) for x in retur])
 
     print("Cyclic-bandwidth :", bound())
+else:
+    print("echec")
