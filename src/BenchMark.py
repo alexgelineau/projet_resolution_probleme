@@ -21,7 +21,7 @@ documents[data] = {}
 
 print(f"---------------------------{data}---------------------------")
 
-model = "M1"
+model = "M1_v1"
 variant = "nonsym"
 start = time.perf_counter()
 process = subprocess.Popen([sys.executable, str(project_dir / "src" / f"{model}.py"), f"-data={data}", f"-variant={variant}"], cwd=project_dir, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
@@ -38,7 +38,7 @@ with open(stats_file, "w", encoding="utf-8") as f:
 print("------------------------------------------------------")
 
 
-model = "M1[1]"
+model = "M1_v2"
 start = time.perf_counter()
 process = subprocess.Popen([sys.executable, str(project_dir / "src" / f"{model}.py"), f"-data={data}", f"-variant={variant}"], cwd=project_dir, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
 resutl = process.communicate()
@@ -54,7 +54,7 @@ with open(stats_file, "w", encoding="utf-8") as f:
 print("------------------------------------------------------")
 
 
-model = "M2"
+model = "M2_v1"
 for variant in ("Alldiff", "nonAlldiff"):
     start = time.perf_counter()
     process = subprocess.Popen(
@@ -74,7 +74,7 @@ for variant in ("Alldiff", "nonAlldiff"):
     print("------------------------------------------------------")
 
 
-model = "M3"
+model = "M3_v1"
 start = time.perf_counter()
 process = subprocess.Popen(
         [sys.executable, str(project_dir / "src" / f"{model}.py"), data, "--optimisation"],

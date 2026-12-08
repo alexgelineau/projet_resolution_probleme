@@ -1,8 +1,14 @@
-python3 M1.py python3 main.py -data=<namefile.py> -variant=sym
+Depuis la racine du projet :
 
-python3 M1.py python3 main.py -data=<namefile.py> -variant=Alldiff -subvariant=sym
-
-python3 M3.py <namefile.py> --optimisation
+```bash
+python3.11 src/M1_v1.py -data=<fichier> -variant=nonsym
+python3.11 src/M1_v2.py -data=<fichier>
+python3.11 src/M2_v1.py -data=<fichier> -variant=Alldiff-nonsym
+python3.11 src/M2_v2_alldiff.py -data=<fichier>
+python3.11 src/M2_v2_withoutAllDiff.py -data=<fichier>
+python3.11 src/M3_v1.py <fichier> --optimisation
+python3.11 src/BenchMark.py <fichier>
+```
 
 
 M3 + M2:

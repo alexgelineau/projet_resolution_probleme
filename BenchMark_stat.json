@@ -1,7 +1,7 @@
 {
   "pores_1.mtx.rnd": {
-    "M1": {
-      "time": 0.7194966250099242,
+    "M1_v1": {
+      "time": 0.7393530410481617,
       "print": [
         "nb lignes:30",
         "Label optimal pour f : [10, 26, 20, 3, 18, 6, 15, 4, 27, 30, 19, 28, 9, 17, 25, 16, 8, 14, 22, 2, 24, 5, 13, 21, 29, 11, 7, 12, 23, 1]",
@@ -9,8 +9,8 @@
         "Cyclic-bandwidth : 7"
       ]
     },
-    "M1[1]": {
-      "time": 0.6208827500231564,
+    "M1_v2": {
+      "time": 0.615805875044316,
       "print": [
         "nbarretes =  103",
         "nbpoints =  30",
@@ -21,8 +21,8 @@
         "Cyclic-bandwidth : 7"
       ]
     },
-    "M2Alldiff": {
-      "time": 1.544579540961422,
+    "M2_v1Alldiff": {
+      "time": 1.526612333022058,
       "print": [
         "nb lignes:30",
         "k:3",
@@ -33,8 +33,8 @@
         "Solution trouvée avec CB = 7"
       ]
     },
-    "M2nonAlldiff": {
-      "time": 3.209248709026724,
+    "M2_v1nonAlldiff": {
+      "time": 3.262669207993895,
       "print": [
         "nb lignes:30",
         "k:3",
@@ -45,8 +45,8 @@
         "Solution trouvée avec CB = 7"
       ]
     },
-    "M3": {
-      "time": 1.1061685000313446,
+    "M3_v1": {
+      "time": 1.0964800419751555,
       "print": [
         "k=8, SAT=True",
         "k=4, SAT=False",

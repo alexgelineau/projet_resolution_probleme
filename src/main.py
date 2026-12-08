@@ -15,7 +15,7 @@ data = args.filename
 documents[data] = {}
 print(f"---------------------------{data}---------------------------")
 
-model = "M1"
+model = "M1_v1"
 variant = "nonsym"
 start = time.perf_counter()
 process = subprocess.Popen(["python3", f"{model}.py", f"-data={data}", f"-variant={variant}"], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
