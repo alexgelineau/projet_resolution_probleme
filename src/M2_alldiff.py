@@ -3,10 +3,9 @@ from pathlib import Path
 
 from pycsp3 import *
 
-
 clear()
 
-filename = "pores_1.mtx.rnd"
+filename = data
 with open("Cycles/" + filename, "r") as f:
     lignes = f.readlines()
 

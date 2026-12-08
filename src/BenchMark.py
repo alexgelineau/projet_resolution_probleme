@@ -18,6 +18,7 @@ parser.add_argument("filename", help="fichier d'instance dans dossier Cycles/")
 args = parser.parse_args()
 data = args.filename
 documents[data] = {}
+
 print(f"---------------------------{data}---------------------------")
 
 model = "M1"
@@ -36,6 +37,7 @@ with open(stats_file, "w", encoding="utf-8") as f:
 
 print("------------------------------------------------------")
 
+
 model = "M1[1]"
 start = time.perf_counter()
 process = subprocess.Popen([sys.executable, str(project_dir / "src" / f"{model}.py"), f"-data={data}", f"-variant={variant}"], cwd=project_dir, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
@@ -50,6 +52,7 @@ with open(stats_file, "w", encoding="utf-8") as f:
     json.dump(documents, f, ensure_ascii=False, indent=2)
 
 print("------------------------------------------------------")
+
 
 model = "M2"
 for variant in ("Alldiff", "nonAlldiff"):
@@ -69,3 +72,23 @@ for variant in ("Alldiff", "nonAlldiff"):
         json.dump(documents, f, ensure_ascii=False, indent=2)
 
     print("------------------------------------------------------")
+
+
+model = "M3"
+start = time.perf_counter()
+process = subprocess.Popen(
+        [sys.executable, str(project_dir / "src" / f"{model}.py"), data, "--optimisation"],
+        cwd=project_dir, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True
+    )
+
+resutl = process.communicate()
+if process.returncode != 0:
+    raise RuntimeError(f"Erreur lors de l'exécution de {model}.py :\n{resutl[1]}")
+end = time.perf_counter()
+print(f"Temps d'exécution de {model}.py :", end - start, "secondes")
+documents[data][model] = {'time': end-start, 'print': resutl[0].strip().split("\n")}
+
+with open(stats_file, "w", encoding="utf-8") as f:
+    json.dump(documents, f, ensure_ascii=False, indent=2)
+
+print("------------------------------------------------------")
