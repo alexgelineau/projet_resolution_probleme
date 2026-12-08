@@ -29,7 +29,7 @@ print("nbarrete reel =", len(arretes))
 etiquetage = None
 CB_trouve = None
 
-for CB in range(1, CB_max + 1): 
+for CB in range(1, CB_max + 1):
     clear()
     retur = VarArray(size=nbpoints, dom=range(nbpoints))
 
