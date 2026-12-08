@@ -108,4 +108,3 @@ def liste_substitutions(liages):
             finalsubstituables.append(i)
     finalsubstituables.sort(key=lambda row: row[0])
     return finalsubstituables
-
