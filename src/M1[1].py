@@ -1,86 +1,76 @@
-#!/usr/bin/env python3
-# -*- coding: utf-8 -*-
-"""
-Created on Fri Dec  4 17:51:14 2026
-
-@author: tomatofish
-"""
-
 from pycsp3 import *
 from bronkerboch import *
+
 clear()
 
-filename="lund_b.mtx.rnd"
-with open("data/"+filename, "r") as f:
+filename = data
+with open("Cycles/" + filename, "r") as f:
     lignes = f.readlines()
 
-
-
-arretes= []
+arretes = []
 
 nbpoints,nbpoints,nbarretes = lignes[1].strip().split();
-nbpoints=int(nbpoints)
-nbarretes=int(nbarretes)
+nbpoints = int(nbpoints)
+nbarretes = int(nbarretes)
 
 print("nbarretes = ",nbarretes)
 print("nbpoints = ",nbpoints)
 
-
 for ligne in lignes[2:]:
-    u,v= map(int, ligne.strip().split())
-    arretes.append((u-1,v-1))
+    u,v = map(int, ligne.strip().split())
+    arretes.append((u - 1, v-  1))
 
+points = {}
 
-
-
-
-       
-         
-    
-points={}
 for i in range(nbpoints):
-    points[i]=[]
-for i,j in arretes:
+    points[i] = []
+
+for i, j in arretes:
     points[i].append(j)
     points[j].append(i)
 
 print("liste des substitutions : ")
+
 lsubst = liste_substitutions(points)
 print(lsubst)
 
-retur = VarArray(size=nbpoints,dom=range(nbpoints))
+retur = VarArray(size = nbpoints, dom = range(nbpoints))
 
 
-satisfy(
-        AllDifferent(retur)
-)
+satisfy(AllDifferent(retur))
 
-satisfy(
-        retur[0]==0,#cassage symmétrie par rotation des nombres 
-)
-if(len(lsubst)>0):
-    if (lsubst[0][0]==0):
+# cassage symmétrie par rotation des nombres
+satisfy(retur[0] == 0)
+
+if(len(lsubst) > 0):
+    if (lsubst[0][0] == 0):
+
+        # cassage symétrie par axe des nombres (pour tout x appartient à retur x <=n+1-x)
         satisfy(
-            retur[lsubst[0][1]]<=(nbpoints//2)#cassage symétrie par axe des nombres (pour tout x appartient à retur x <=n+1-x)
+            retur[lsubst[0][1]] <= (nbpoints // 2)
         )
     else:
+
+        # cassage symétrie par axe des nombres (pour tout x appartient à retur x <=n+1-x)
         satisfy(
-            retur[1]<=(nbpoints//2)#cassage symétrie par axe des nombres (pour tout x appartient à retur x <=n+1-x)
+            retur[1] <= (nbpoints // 2)
         )
     for subst in lsubst:
-        for i in range(len(subst)-1):
+        for i in range(len(subst) - 1):
             satisfy(
-                retur[subst[i]]<retur[subst[i+1]]
+                retur[subst[i]] < retur[subst[i + 1]]
             )
 else:
+
+    # cassage symétrie par axe des nombres (pour tout x appartient à retur x <=n+1-x)
     satisfy(
-        retur[1]<=(nbpoints//2)#cassage symétrie par axe des nombres (pour tout x appartient à retur x <=n+1-x)
+        retur[1] <= (nbpoints // 2)
     )
 
 
 
 minimize(
-    Maximum(min(abs(retur[i]-retur[j]),nbpoints-abs(retur[i]-retur[j]))for i,j in arretes)
+    Maximum(min(abs(retur[i] - retur[j]),nbpoints-abs(retur[i]-retur[j]))for i,j in arretes)
 )
 
 sat=solve()
