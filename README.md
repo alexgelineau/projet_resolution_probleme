@@ -1,4 +1,4 @@
-# Résolution du problème de bande passante cyclique
+# Cyclic Bandwidth
 
 Ce projet compare plusieurs façons de placer les sommets d'un graphe sur un cycle. Le but est de réduire la plus grande distance cyclique entre deux sommets reliés par une arête.
 
