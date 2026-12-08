@@ -1,10 +1,17 @@
+import sys
+from pathlib import Path
+
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
 from pycsp3 import *
-from bronkerboch import *
+from outils.bronkerboch import liste_substitutions
+from outils.sorties_solver import resoudre
 
 clear()
 
 filename = data
-with open("Cycles/" + filename, "r") as f:
+with open("cycles/" + filename, "r") as f:
     lignes = f.readlines()
 
 arretes = []
@@ -73,7 +80,7 @@ minimize(
     Maximum(min(abs(retur[i] - retur[j]),nbpoints-abs(retur[i]-retur[j]))for i,j in arretes)
 )
 
-sat=solve()
+sat = resoudre(__file__, filename, variant() or "")
 if  sat is OPTIMUM:
     positions = [value(x)-1 for x in retur]  # positions sur le cycle
     labels = [0] * nbpoints

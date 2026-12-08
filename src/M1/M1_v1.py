@@ -1,8 +1,15 @@
+import sys
+from pathlib import Path
+
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
 from pycsp3 import *
+from outils.sorties_solver import resoudre
 
 filename = data
 
-with open("Cycles/" + filename, "r") as f:
+with open("cycles/" + filename, "r") as f:
     lines = f.readlines()
 
 edges= []
@@ -32,7 +39,7 @@ minimize(
 )
 
 
-sat = solve()
+sat = resoudre(__file__, filename, variant() or "")
 if  sat is OPTIMUM:
     positions = [value(x) - 1 for x in X]  # positions sur le cycle
     labels = [0] * n

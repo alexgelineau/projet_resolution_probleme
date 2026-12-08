@@ -1,14 +1,16 @@
-import tempfile
+import sys
 from pathlib import Path
 
-from pycsp3 import *
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
+from pycsp3 import *
+from outils.sorties_solver import resoudre
 
 clear()
 
 filename = data
-
-with open("Cycles/" + filename, "r") as f:
+with open("cycles/" + filename, "r") as f:
     lignes = f.readlines()
 
 arretes = []
@@ -34,10 +36,7 @@ for CB in range(1, CB_max + 1):
     clear()
     retur = VarArray(size=nbpoints, dom=range(nbpoints))
 
-    for i in range(len(retur)):
-        for j in range(i + 1, len(retur)):
-            satisfy(retur[i] != retur[j])
-
+    satisfy(AllDifferent(retur))
     satisfy(
         retur[0] == 0,
         retur[1] <= nbpoints // 2
@@ -52,8 +51,7 @@ for CB in range(1, CB_max + 1):
     for u, v in arretes:
         satisfy(Table(scope=[retur[u], retur[v]], supports=supports))
 
-    with tempfile.TemporaryDirectory() as temp_dir:
-        sat = solve(filename=str(Path(temp_dir) / "M2.xml"))
+    sat = resoudre(__file__, filename, f"k{CB}")
 
     if sat is SAT:
         CB_trouve = CB
@@ -61,7 +59,7 @@ for CB in range(1, CB_max + 1):
         break
 
 if etiquetage is None:
-    raise ValueError("Aucune solution trouvée sans AllDifferent")
+    raise ValueError("Aucune solution trouvée avec AllDifferent")
 
 labels = [0] * nbpoints
 for i, pos in enumerate(etiquetage):
@@ -69,4 +67,4 @@ for i, pos in enumerate(etiquetage):
 
 print("Label optimal pour f :", labels)
 print("Étiquetage optimal f :", etiquetage)
-print("Solution trouvée avec CB =", CB_trouve) 
+print("Solution trouvée avec CB =", CB_trouve)

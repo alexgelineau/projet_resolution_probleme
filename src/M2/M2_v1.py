@@ -1,8 +1,15 @@
+import sys
+from pathlib import Path
+
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
 from pycsp3 import *
+from outils.sorties_solver import resoudre
 
 filename = data
 
-with open("Cycles/" + filename, "r") as f:
+with open("cycles/" + filename, "r") as f:
     lines = f.readlines()
 
 edges = []
@@ -70,7 +77,7 @@ while k_min < k_max:
     else :
         raise ValueError("Variant M2 invalide")
 
-    sat = solve()
+    sat = resoudre(__file__, filename, f"{variant()}-{subvariant()}-k{k}")
 
     if  sat is UNSAT:
         k_min = k+1

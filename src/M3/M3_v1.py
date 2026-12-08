@@ -5,7 +5,7 @@ import argparse
 
 # Lecture du graphe
 parser = argparse.ArgumentParser()
-parser.add_argument("filename", help="fichier d'instance dans dossier Cycles/")
+parser.add_argument("filename", help="fichier d'instance dans dossier cycles/")
 parser.add_argument("--optimisation", action="store_true", help="ajouter contrainte miroir X[1] < X[n-1]")
 args = parser.parse_args()
 
@@ -13,7 +13,7 @@ args = parser.parse_args()
 
 filename = args.filename
 edges = []
-with open("Cycles/"+filename, "r") as f:
+with open("cycles/"+filename, "r") as f:
     lines = f.readlines()
 n = int(lines[1].strip().split()[0])
 
