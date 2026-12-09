@@ -1,95 +1,155 @@
-from pysat.solvers import Glucose3
-from itertools import combinations
-import argparse
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+Created on Fri Dec  4 17:51:14 2026
+
+@author: tomatofish
+"""
+
+from pycsp3 import *
+from bronkerboch import *
 
 
-# M3 reçoit le nom de l'instance comme argument positionnel.
-parser = argparse.ArgumentParser()
-parser.add_argument("filename", help="fichier d'instance dans dossier cycles/")
-parser.add_argument("--optimisation", action="store_true", help="ajouter contrainte miroir X[1] < X[n-1]")
-args = parser.parse_args()
+from pysat.formula import CNF
+from pysat.solvers import Solver
+clear()
 
-filename = args.filename
-edges = []
-with open("cycles/"+filename, "r") as f:
-    lines = f.readlines()
-n = int(lines[1].strip().split()[0])
+filename="pores_1.mtx.rnd"
+with open("data/"+filename, "r") as f:
+    lignes = f.readlines()
 
-# Convertir les sommets numérotés à partir de 1 en indices Python.
-for line in lines[2:]:
-    u, v = map(int, line.strip().split())
-    edges.append((u-1, v-1))
+cnf= CNF()
 
-# Une variable SAT positive représente « le sommet v occupe la position i ».
-def var_id(v, i, n):
-    return v * n + i + 1
+arretes= []
+
+nbpoints,nbpoints,nbarretes = lignes[1].strip().split();
+nbpoints=int(nbpoints)
+nbarretes=int(nbarretes)
+
+print("nbarretes = ",nbarretes)
+print("nbpoints = ",nbpoints)
 
 
-def allowed_labels(i, n, k):
-    """Positions à distance cyclique au plus k de la position i."""
-    return set((i + d) % n for d in range(-k, k + 1))
+for ligne in lignes[2:]:
+    u,v= map(int, ligne.strip().split())
+    arretes.append((u-1,v-1))
 
 
-# Recherche dichotomique de la plus petite borne k satisfaisable.
-best_labels = None
-best_etiquetage = None
-k_max = n // 2
-k_min = 1
-k = None
 
-while k_min < k_max:
-    k = (k_min + k_max) // 2
 
-    solver = Glucose3()
 
-    # Chaque sommet reçoit exactement une position : au moins une, puis au plus une.
-    for v in range(n):
-        solver.add_clause([var_id(v, i, n) for i in range(n)])
-        for i in range(n):
-            for j in range(i + 1, n):
-                solver.add_clause([-var_id(v, i, n), -var_id(v, j, n)])
+       
+         
+    
+points={}
+for i in range(nbpoints):
+    points[i]=[]
+for i,j in arretes:
+    points[i].append(j)
+    points[j].append(i)
 
-    # Deux sommets distincts ne peuvent pas occuper la même position.
-    for i in range(n):
-        for u, v in combinations(range(n), 2):
-            solver.add_clause([-var_id(u, i, n), -var_id(v, i, n)])
+print("liste des substitutions : ")
+lsubst = liste_substitutions(points)
+print(lsubst)
 
-    # Interdire les paires de positions trop éloignées pour chaque arête.
-    for u, v in edges:
-        for i in range(n):
-            allowed = allowed_labels(i, n, k)
-            for j in range(n):
-                if j not in allowed:
-                    solver.add_clause([-var_id(u, i, n), -var_id(v, j, n)])
-    if args.optimisation:
-        # Fixer une origine, puis choisir un seul sens de parcours.
-        solver.add_clause([var_id(0, 0, n)])
+affich = []
+for h in points:
+        #all different and one number each
+        g = []
+        for i in points:
+            ligne0 = []
+            ligne1 = []
+            for j in points:
+                for k in points:
+                    if (j!=k):
+                        g.append([-(i*nbpoints+j+1),-(i*nbpoints+k+1)])
+                        g.append([-(j*nbpoints+i+1),-(k*nbpoints+i+1)])
+                ligne0.append(i*nbpoints+j+1)
+                ligne1.append(j*nbpoints+i+1)
+            g.append(ligne0)
+            g.append(ligne1)
+            
 
-        if n > 2:
-            for i in range(n):
-                for j in range(i + 1, n):
-                    solver.add_clause([-var_id(1, j, n), -var_id(n - 1, i, n)])
+        
+        #cassage symmétrie par rotation des nombres 
+        
+        g.append([1])
+        
+        #lsubst = []
+        if(len(lsubst)>0):
+            if (lsubst[0][0]==0):
+                ligne = []
+                for i in range(1,(nbpoints//2)+1):
+                    ligne.append(lsubst[0][1]*nbpoints+i)
+                g.append(ligne)
+            else:
+                ligne = []
+                for i in range(1,(nbpoints//2)+1):
+                    ligne.append(nbpoints+i)
+                g.append(ligne)
+            test=0
+            
+            
+            for subst in lsubst:
+                for i in range(len(subst)-1):
+                    for j in range(1,nbpoints+1):
+                        ligne = [(nbpoints*subst[i]+j)]
+                        for k in range(1,j+1):
+                            ligne.append(-(nbpoints*subst[i+1]+k))
+                        
+                        g.append(ligne)
+            
+        else:
+            ligne = []
+            for i in range(1,(nbpoints//2)+1):
+                ligne.append(nbpoints+i)
+            g.append(ligne)
+        
+        
+        
+        #respect de l'ecart maximal entre 2 points connectes
+        
+        for i in points :
+            for j in points[i]:
+                for k in range(1,nbpoints):
+                    ligne0=[-(nbpoints*i+k)]
+                    ligne1=[-(nbpoints*j+k)]
+                    for d in range(1,h+1):
+                        md=k-d
+                        pd=k+d
+                        if(md<1):
+                            md=nbpoints-md
+                        if(pd>nbpoints):
+                            pd=pd-nbpoints
+                        ligne0.append((nbpoints*j+md))
+                        ligne0.append((nbpoints*j+pd))
+                        ligne1.append((nbpoints*i+md))
+                        ligne1.append((nbpoints*i+pd))
+                    g.append(ligne0)
+                    g.append(ligne1)
+            
+        
+        #print(g)
+        cnf = CNF(from_clauses=g)
+        with Solver(bootstrap_with=cnf.clauses) as s:
+            if s.solve():
+                retur =  s.get_model()
+                print("SAT pour k=",h)
+                for i in range(0,nbpoints):
+                    test = True
+                    for j in range(0,nbpoints):
+                        if (retur[i*nbpoints+j]>0):
+                            test=False
+                            affich.append(j)
+                            break
+                    if test:
+                        affich.append(0)
+                print(affich)
+                break
+            else:
+                print("UNSAT for k=",h)
+    
 
-    sat = solver.solve()
-    print(f"k={k}, SAT={sat}")
+    
 
-    if sat:
-        model = solver.get_model()
-        # Une variable positive du modèle donne la position de son sommet.
-        best_etiquetage = [next(i for i in range(n) if var_id(v, i, n) in model) for v in range(n)]
-        best_labels = [0] * n
-        for idx, val in enumerate(best_etiquetage):
-            best_labels[val] = idx + 1
-        k_max = k
-        solver.delete()
-    else:
-        k_min = k + 1
-        solver.delete()
-
-if best_labels:
-    print("Etiquetage optimal :", best_etiquetage)
-    print("Label optimal f :", best_labels)
-    print("Cyclic-bandwidth optimal :", k)
-else:
-    print("Aucune solution trouvée")
 
