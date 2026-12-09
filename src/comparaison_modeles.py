@@ -58,10 +58,11 @@ def comparer_modele(model, dossier, arguments, variante=""):
 for model in ("M1_v1", "M1_v2"):
     comparer_modele(model, "M1", [f"-data={data}", "-variant=nonsym"])
 
-for variante in ("Alldiff", "nonAlldiff"):
-    comparer_modele(
-        "M2_v1", "M2", [f"-data={data}", f"-variant={variante}-nonsym"], variante
-    )
+for model in ("M2_v1_dichotomique", "M2_v1_k1", "M2_v1_k2"):
+    for variante in ("Alldiff", "nonAlldiff"):
+        comparer_modele(
+            model, "M2", [f"-data={data}", f"-variant={variante}-nonsym"], variante
+        )
 
 for model in ("M2_v2_alldiff", "M2_v2_withoutAllDiff"):
     comparer_modele(model, "M2", [f"-data={data}"])
