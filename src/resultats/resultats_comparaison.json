@@ -1,7 +1,7 @@
 {
   "pores_1.mtx.rnd": {
     "M1_v1": {
-      "time": 0.7524032079381868,
+      "time": 0.7599287500015635,
       "print": [
         "nb lignes:30",
         "Label optimal pour f : [10, 26, 20, 3, 18, 6, 15, 4, 27, 30, 19, 28, 9, 17, 25, 16, 8, 14, 22, 2, 24, 5, 13, 21, 29, 11, 7, 12, 23, 1]",
@@ -10,7 +10,7 @@
       ]
     },
     "M1_v2": {
-      "time": 0.5975829169619828,
+      "time": 0.5853645000006509,
       "print": [
         "nbarretes =  103",
         "nbpoints =  30",
@@ -21,8 +21,8 @@
         "Cyclic-bandwidth : 7"
       ]
     },
-    "M2_v1Alldiff": {
-      "time": 1.5091717500472441,
+    "M2_v1_dichotomiqueAlldiff": {
+      "time": 1.4172386249992996,
       "print": [
         "nb lignes:30",
         "k:3",
@@ -33,8 +33,8 @@
         "Solution trouvée avec CB = 7"
       ]
     },
-    "M2_v1nonAlldiff": {
-      "time": 3.2350157919572666,
+    "M2_v1_dichotomiquenonAlldiff": {
+      "time": 3.0698371670005145,
       "print": [
         "nb lignes:30",
         "k:3",
@@ -46,7 +46,7 @@
       ]
     },
     "M2_v2_alldiff": {
-      "time": 3.8733866249676794,
+      "time": 3.432787832998656,
       "print": [
         "nbarretes = 103",
         "nbpoints = 30",
@@ -57,7 +57,7 @@
       ]
     },
     "M2_v2_withoutAllDiff": {
-      "time": 5.659633792005479,
+      "time": 5.260658958000931,
       "print": [
         "nbarretes = 103",
         "nbpoints = 30",
@@ -68,7 +68,7 @@
       ]
     },
     "M3_v1": {
-      "time": 1.0918999169953167,
+      "time": 1.0499097920001077,
       "print": [
         "k=8, SAT=True",
         "k=4, SAT=False",

@@ -71,7 +71,7 @@ python src/comparaison_modeles.py pores_1.mtx.rnd
 Le nom fourni correspond à un fichier présent dans [`cycles/`](cycles/), sans ajouter le préfixe `cycles/`. Le script lance, dans l'ordre :
 
 1. `M1_v1` et `M1_v2` ;
-2. `M2_v1_dichotomique`, `M2_v1_k1` et `M2_v1_k2`, chacun avec `Alldiff` et `nonAlldiff` ;
+2. `M2_v1_dichotomique` avec `Alldiff` et `nonAlldiff` ;
 3. `M2_v2_alldiff` et `M2_v2_withoutAllDiff` ;
 4. `M3_v1` avec `--optimisation`.
 
@@ -86,8 +86,6 @@ Il affiche le temps de chaque programme dans le terminal et enregistre ses résu
 | `M1_v1` | Optimisation avec PyCSP3 | Contraintes de différence entre paires ; variante `nonsym` |
 | `M1_v2` | Optimisation avec PyCSP3 | `AllDifferent` et substitutions de sommets |
 | `M2_v1_dichotomique` | Recherche dichotomique avec PyCSP3 | `Alldiff` ou `nonAlldiff`, avec sous-variante `nonsym` |
-| `M2_v1_k1` | Recherche progressive par pas de 1 avec PyCSP3 | `Alldiff` ou `nonAlldiff`, avec sous-variante `nonsym` |
-| `M2_v1_k2` | Recherche par pas de 2 avec PyCSP3 | `Alldiff` ou `nonAlldiff`, avec sous-variante `nonsym` |
 | `M2_v2_alldiff` | Recherche progressive avec PyCSP3 | Contrainte `AllDifferent` |
 | `M2_v2_withoutAllDiff` | Recherche progressive avec PyCSP3 | Différences entre paires, sans `AllDifferent` |
 | `M3_v1` | Recherche dichotomique avec PySAT / Glucose3 | Option `--optimisation` pour les contraintes de symétrie |
@@ -104,8 +102,6 @@ python src/M1/M1_v2.py -data=pores_1.mtx.rnd
 # M2_v1 : chaque modèle accepte les variantes Alldiff et nonAlldiff
 python src/M2/M2_v1_dichotomique.py -data=pores_1.mtx.rnd -variant=Alldiff-nonsym
 python src/M2/M2_v1_dichotomique.py -data=pores_1.mtx.rnd -variant=nonAlldiff-nonsym
-python src/M2/M2_v1_k1.py -data=pores_1.mtx.rnd -variant=Alldiff-nonsym
-python src/M2/M2_v1_k2.py -data=pores_1.mtx.rnd -variant=Alldiff-nonsym
 
 # M2_v2
 python src/M2/M2_v2_alldiff.py -data=pores_1.mtx.rnd
